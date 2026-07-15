@@ -1,0 +1,11 @@
+name: keep chord warm
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: visit the app so the free tier never sleeps
+        run: curl -s -o /dev/null -w "chord responded %{http_code} in %{time_total}s\n" --max-time 90 https://chord-y8zg.onrender.com/api/stats
